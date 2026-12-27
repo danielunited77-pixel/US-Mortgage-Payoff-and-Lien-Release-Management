@@ -9,4 +9,4 @@ This section documents the existing mortgage payoff and lien release workflow.
 - Roles and responsibilities
 - Systems involved
 - Process bottlenecks and pain points
-- Identified process gaps
+- Identified process gaps.
