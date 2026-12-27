@@ -1,0 +1,139 @@
+{
+  "info": {
+    "_postman_id": "7a7c6f28-4f2a-4b2b-9a32-portfolio-mortgage",
+    "name": "US Mortgage Payoff \u2013 Mock API UAT",
+    "description": "Portfolio exercise collection for four documented mock API scenarios. This collection targets a Postman Mock Server, not a production servicing platform.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "UAT-01 \u2013 Valid Loan Lookup",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/loans/{{loanId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "loans",
+            "{{loanId}}"
+          ]
+        },
+        "description": "Expected configured mock response: 200 OK."
+      },
+      "response": []
+    },
+    {
+      "name": "UAT-02 \u2013 Invalid Loan Lookup",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/loans/{{invalidLoanId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "loans",
+            "{{invalidLoanId}}"
+          ]
+        },
+        "description": "Expected configured mock response: 404 Not Found."
+      },
+      "response": []
+    },
+    {
+      "name": "UAT-03 \u2013 Submit Payoff Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/loans/{{loanId}}/payoff-requests",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "loans",
+            "{{loanId}}",
+            "payoff-requests"
+          ]
+        },
+        "description": "Expected configured mock response: 201 Created; status Submitted.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"loanId\": \"{{loanId}}\",\n  \"payoffType\": \"Full Payoff\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UAT-04 \u2013 Submit Payoff Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/loans/{{loanId}}/payoff-payments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "loans",
+            "{{loanId}}",
+            "payoff-payments"
+          ]
+        },
+        "description": "Expected configured mock response: 201 Created; paymentStatus Received. This is not payment settlement or Paid in Full confirmation.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"loanId\": \"{{loanId}}\",\n  \"payoffRequestId\": \"PAYOFF-0001\",\n  \"paymentAmount\": 125000.0,\n  \"paymentMethod\": \"ACH\",\n  \"paymentReference\": \"BANKREF-10001\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://6495517d-38e0-417b-8283-a5ba3b37eb9e.mock.pstmn.io",
+      "type": "default"
+    },
+    {
+      "key": "loanId",
+      "value": "LOAN100245",
+      "type": "default"
+    },
+    {
+      "key": "invalidLoanId",
+      "value": "INVALID100",
+      "type": "default"
+    }
+  ]
+}
