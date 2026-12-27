@@ -1,0 +1,40 @@
+
+digraph ToBe {
+  graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.25, bgcolor="white",
+         label="TO-BE PROCESS FLOW | Mortgage Payoff and Lien Release", labelloc=t, fontsize=18, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fillcolor="#EAF2F8", color="#52677A", fontname="Arial", fontsize=10, margin="0.16,0.10"];
+  edge [color="#44515C", fontname="Arial", fontsize=9, arrowsize=0.7];
+  start [label="Borrower / authorised requester\nsubmits payoff request", shape=oval, fillcolor="#E2F0D9"];
+  validate [label="Capture request and validate\nloan, requester authority and required fields"];
+  valid [label="Request complete and valid?", shape=diamond, fillcolor="#FFF2CC"];
+  fix [label="Record missing information / exception\nassign owner and request correction", fillcolor="#FCE4D6"];
+  quote [label="Verify loan details; prepare and\ncommunicate approved payoff quote"];
+  pay [label="Borrower submits payment"];
+  receipt [label="Payment Operations records receipt\nand matches payment to payoff case"];
+  reconciled [label="Payment posted and reconciled\nwith no unresolved discrepancy?", shape=diamond, fillcolor="#FFF2CC"];
+  investigate [label="Investigate mismatch / pending posting\nkeep Paid in Full unconfirmed", fillcolor="#FCE4D6"];
+  pif [label="Loan Servicing validates criteria\nand confirms Paid in Full", fillcolor="#E2F0D9"];
+  eligible [label="Lien-release eligibility checks passed?", shape=diamond, fillcolor="#FFF2CC"];
+  hold [label="Hold release; record reason, owner\nand next action", fillcolor="#FCE4D6"];
+  prepare [label="Prepare lien-release documentation\nand record document reference"];
+  submit [label="Submit to recording authority\nand track submission"];
+  recorded [label="Recording outcome/document received\nand details verified?", shape=diamond, fillcolor="#FFF2CC"];
+  correct [label="Record return/rejection; assign correction\nowner, resubmit and track outcome", fillcolor="#FCE4D6"];
+  close [label="Update records, retain evidence,\nnotify borrower and close case", fillcolor="#E2F0D9"];
+  start -> validate -> valid;
+  valid -> quote [label="Yes"];
+  valid -> fix [label="No"];
+  fix -> validate [label="Correct and resubmit"];
+  quote -> pay -> receipt -> reconciled;
+  reconciled -> pif [label="Yes"];
+  reconciled -> investigate [label="No"];
+  investigate -> receipt [label="Resolve and revalidate"];
+  pif -> eligible;
+  eligible -> prepare [label="Yes"];
+  eligible -> hold [label="No"];
+  hold -> eligible [label="Resolve and recheck"];
+  prepare -> submit -> recorded;
+  recorded -> close [label="Yes"];
+  recorded -> correct [label="No / returned"];
+  correct -> submit [label="Correct and resubmit"];
+}
